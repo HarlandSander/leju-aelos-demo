@@ -172,12 +172,17 @@ button.rec{background:#ffe0e6;border-color:var(--pink);color:#c2185b}
     <section class="card">
       <h2>🎤 文字 / 语音指令</h2>
       <div class="inputrow">
-        <input type="text" id="cmdInput" placeholder="输入指令，例：播放好心情 / 双手机械运动 / 组合动作 / 敬军礼" onkeydown="if(event.key==='Enter')sendCmd()">
+        <input type="text" id="cmdInput" placeholder="输入指令，例：你看到什么了 / 拍照 / 删除照片 / 播放好心情 / 组合动作" onkeydown="if(event.key==='Enter')sendCmd()">
         <button id="micBtn" onclick="toggleVoice()">🎤 语音</button>
         <button class="primary" onclick="sendCmd()">发送</button>
       </div>
+      <div class="inputrow">
+        <button class="sm" onclick="quickCmd('你看到什么了？')">👀 你看到什么了</button>
+        <button class="sm" onclick="quickCmd('拍照')">📷 拍照</button>
+        <button class="sm" onclick="quickCmd('删除照片')">🗑 删除照片</button>
+      </div>
       <div class="cmdout" id="cmdOut">输入文字或点「🎤 语音」说话 → 识别出的文字会填进输入框，可改字后点「发送」。指令走机器人 /api/control/command（与机器人自己的语音口令同一套解析）。</div>
-      <div class="note">🎤 语音：点一下开始录音，再点一下结束（最长 10 秒）；识别出的文字填进输入框，可修改后再发送。发音不准时直接打字最稳。需要浏览器麦克风权限。</div>
+      <div class="note">🎤 语音：点一下开始录音，再点一下结束（最长 10 秒）；识别出的文字填进输入框，可修改后再发送。<br>👀 「你看到什么了」只识别不存照片（头部+胸口双摄）；只有说「拍照」才保存照片；「删除照片」清空相册；相册放在机器人内存盘，按复位/重启后自动全部清除。</div>
     </section>
 
     <section class="card">
@@ -379,6 +384,7 @@ async function sendChat(){
 
 // ---- 文字 / 语音指令控制块 ----
 function _cmdShow(t,cls){const o=$('cmdOut');o.textContent=t;o.className='cmdout'+(cls?' '+cls:'')}
+function quickCmd(t){const i=$('cmdInput');if(!i)return;i.value=t;sendCmd();}
 async function sendCmd(){
   const q=($('cmdInput').value||'').trim();
   if(!q){toast('请输入指令');return;}
