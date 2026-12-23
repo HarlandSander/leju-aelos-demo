@@ -139,7 +139,7 @@ button.rec{background:#ffe0e6;border-color:var(--pink);color:#c2185b}
         填入机器人控制台地址（推荐 <b>https://10.241.104.139:8443</b>）后，本页会读取实时状态并下发动作。
         本页是 HTTPS：填 <b>http://</b> 地址会被浏览器拦截（混合内容），请用 https 地址；
         首次用机器人 HTTPS，先用手机打开 <b>https://10.241.104.139:8443/install</b> 安装根证书再回来连接。
-        地址只保存在你自己的浏览器里。
+        地址只保存在你自己的浏览器里。新版 Chrome/Edge 首次连接会弹「本地网络访问」权限，请点允许。
       </div>
     </section>
 
@@ -305,7 +305,7 @@ async function checkConn(verbose){
     $('sConn').textContent='离线';
     ['sTemp','sMem','sUv','sRos','sAct'].forEach(k=>$(k).textContent='--');
     let why=d&&d.error?('：'+d.error):'';
-    setConnMsg('❌ 连接失败'+why+'（'+ms+' ms）。检查：①手机与机器人同一 WiFi ②地址是否 https://10.241.104.139:8443 ③手机是否已信任机器人根证书（/install）④机器人语音服务是否在运行','err');
+    setConnMsg('❌ 连接失败'+why+'（'+ms+' ms）。检查：①手机与机器人同一 WiFi ②地址是否 https://10.241.104.139:8443 ③手机是否已信任机器人根证书（/install）④机器人语音服务是否在运行 ⑤新版 Chrome/Edge 会询问「访问本地网络设备」，要点「允许」；误点拒绝后到浏览器网站设置里把「本地网络访问」改为允许，刷新再试（或换 Safari 打开）。','err');
   }
   $('clock').textContent=new Date().toLocaleTimeString('zh-CN');
 }
